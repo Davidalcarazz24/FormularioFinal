@@ -1,0 +1,293 @@
+/* =======================================================
+   RESET Y VARIABLES
+======================================================= */ /* Encabezado sección reset práctica */
+* { /* Selector universal para reset */
+  box-sizing: border-box; /* Ajusta modelo caja global */
+  margin: 0; /* Quita margen por defecto */
+  padding: 0; /* Quita padding por defecto */
+}
+
+:root { /* Define variables CSS globales */
+  --bg: #0f0f10; /* Variable fondo principal oscuro */
+  --panel: #151517; /* Variable fondo panel tarjetas */
+  --ink: #e8e8ea; /* Variable color texto principal */
+  --muted: #9aa0a6; /* Variable texto secundario apagado */
+  --line: #242426; /* Variable color bordes suaves */
+  --brand: #0099cc; /* Variable color marca principal */
+  --accent: #00d1b2; /* Variable color acento secundario */
+  --radius: 12px; /* Variable radio bordes global */
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* Variable sombra global profunda */
+  --success: #24c76e; /* Variable color estado éxito */
+  --error: #ff4c4c; /* Variable color estado error */
+}
+
+/* =======================================================
+   ESTRUCTURA GENERAL
+======================================================= */ /* Encabezado estructura general página */
+body { /* Define estilos base body */
+  background: var(--bg); /* Aplica fondo usando variable */
+  color: var(--ink); /* Aplica color texto principal */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial; /* Define pila fuentes sistema */
+  display: flex; /* Activa flexbox en body */
+  flex-direction: column; /* Ordena contenido en columna */
+  min-height: 100vh; /* Ocupa alto completo ventana */
+}
+
+.wrap { /* Contenedor central de contenido */
+  width: clamp(300px, 90%, 800px); /* Define ancho fluido limitado */
+  margin: 0 auto; /* Centra horizontalmente contenedor */
+}
+
+/* =======================================================
+   TOPBAR
+======================================================= */ /* Encabezado barra superior práctica */
+.topbar { /* Barra superior de navegación */
+  background: #111; /* Fondo casi negro topbar */
+  padding: 10px 0; /* Separación vertical interna ligera */
+  box-shadow: var(--shadow); /* Aplica sombra global topbar */
+}
+
+.topbar__inner { /* Contenedor interno topbar */
+  display: flex; /* Usa flexbox para distribución */
+  justify-content: space-between; /* Separa elementos extremos */
+  align-items: center; /* Centra verticalmente elementos */
+}
+
+.brand { /* Estilos del logotipo texto */
+  font-weight: 700; /* Hace texto más grueso */
+  color: var(--ink); /* Usa color principal texto */
+  text-decoration: none; /* Quita subrayado del enlace */
+  font-size: 1.5rem; /* Tamaño grande para marca */
+}
+
+.brand span { /* Parte resaltada de marca */
+  color: var(--brand); /* Aplica color corporativo principal */
+}
+
+.topbar__link { /* Botón/enlace en topbar */
+  color: var(--ink); /* Color texto del enlace */
+  text-decoration: none; /* Sin subrayado en enlace */
+  font-weight: 500; /* Peso medio del texto */
+  border: 1px solid var(--brand); /* Borde con color corporativo */
+  border-radius: var(--radius); /* Bordes redondeados coherentes */
+  padding: 6px 12px; /* Relleno interno del botón */
+  transition: background 0.3s; /* Transición suave de fondo */
+}
+
+.topbar__link:hover { /* Estado hover enlace topbar */
+  background: var(--brand); /* Fondo toma color marca */
+  color: #000; /* Texto cambia a negro */
+}
+
+/* =======================================================
+   PANEL Y FORMULARIO
+======================================================= */ /* Encabezado sección panel formulario */
+.panel { /* Tarjeta principal del formulario */
+  background: var(--panel); /* Fondo panel usando variable */
+  margin-top: 40px; /* Separación superior del panel */
+  border-radius: var(--radius); /* Bordes redondeados consistentes */
+  box-shadow: var(--shadow); /* Aplica sombra global panel */
+  padding: 40px; /* Relleno interno amplio panel */
+}
+
+.panel__header { /* Cabecera del panel principal */
+  text-align: center; /* Centra texto cabecera panel */
+  margin-bottom: 30px; /* Espacio inferior respecto formulario */
+}
+
+.panel__header h1 { /* Título principal formulario */
+  font-size: 1.8rem; /* Tamaño destacado para título */
+  color: var(--ink); /* Color texto principal cabecera */
+  margin-bottom: 8px; /* Separación respecto subtítulo */
+}
+
+.panel__header h3 { /* Subtítulo descriptivo cabecera */
+  font-weight: 400; /* Peso ligero para subtítulo */
+  color: var(--muted); /* Usa color texto secundario */
+}
+
+.form { /* Contenedor del formulario completo */
+  display: flex; /* Usa flexbox en formulario */
+  flex-direction: column; /* Ordena campos en columna */
+  gap: 20px; /* Espacio vertical entre campos */
+}
+
+/* =======================================================
+ETIQUETAS E INPUTS
+======================================================= */ /* Encabezado etiquetas e inputs práctica */
+label { /* Estilos generales etiquetas campos */
+  display: block; /* Ocupa ancho completo línea */
+  font-weight: 600; /* Etiqueta ligeramente más gruesa */
+  color: var(--ink); /* Color texto principal etiquetas */
+  margin-bottom: 6px; /* Espacio con respecto al input */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"] { /* Campos de entrada formulario */
+  width: 100%; /* Campos ocupan ancho completo */
+  padding: 10px 14px; /* Relleno interno cómodo campos */
+  border-radius: var(--radius); /* Bordes redondeados coherentes */
+  border: 2px solid var(--line); /* Borde definido con variable */
+  background: #1a1a1d; /* Fondo oscuro para inputs */
+  color: var(--ink); /* Texto campos en claro */
+  font-size: 1rem; /* Tamaño legible estándar */
+  transition: border-color 0.2s, box-shadow 0.2s; /* Transiciones suaves foco hover */
+}
+
+/* =======================================================
+   RESALTADO AZUL AL PASAR EL RATÓN SOBRE CUALQUIER RECUADRO
+======================================================= */ /* Encabezado hover recuadros práctica */
+input:hover,
+button:hover,
+.panel:hover { /* Estados hover elementos interactivos */
+  box-shadow: 0 0 10px rgba(0, 153, 204, 0.6); /* Resaltado azul cumple apartado hover */
+}
+
+/* =======================================================
+   CONTRASEÑA — COLOR CAMBIANTE SEGÚN LONGITUD
+======================================================= */ /* Encabezado validación visual contraseñas */
+#password:valid { /* Estilo contraseña válida formulario */
+  border-color: var(--success); /* Borde verde indica éxito */
+  box-shadow: 0 0 8px var(--success); /* Resplandor verde cumple validación */
+}
+
+#password:invalid:not(:placeholder-shown) { /* Contraseña inválida ya escrita */
+  border-color: var(--error); /* Borde rojo indica error */
+  box-shadow: 0 0 6px var(--error); /* Resplandor rojo resalta fallo */
+}
+
+/* Para la confirmación de contraseña (verde si coincide) */ /* Comentario explica confirmación contraseña */
+#password2.valid { /* Campo confirmación coincidente válido */
+  border-color: var(--success); /* Borde verde en coincidencia */
+  box-shadow: 0 0 8px var(--success); /* Resplandor verde confirmación correcta */
+}
+
+/* =======================================================
+   BOTONES Y ACCIONES
+======================================================= */ /* Encabezado sección botones acción */
+.btn { /* Estilo base de botones */
+  display: inline-block; /* Se muestra como bloque en línea */
+  border: 1px solid var(--brand); /* Borde con color corporativo */
+  border-radius: var(--radius); /* Bordes redondeados uniformes */
+  background: var(--brand); /* Fondo principal de botón */
+  color: #000; /* Texto oscuro sobre fondo */
+  font-weight: 600; /* Texto de botón destacado */
+  padding: 10px 16px; /* Relleno interno del botón */
+  cursor: pointer; /* Cursor mano indica clicable */
+  transition: background 0.3s, transform 0.1s; /* Animación hover y pulsación suave */
+}
+
+.btn:hover { /* Estado hover del botón */
+  background: #00b4e0; /* Fondo se aclara ligeramente */
+  transform: translateY(-2px); /* Botón se eleva visualmente */
+}
+
+.btn:active { /* Estado activo al pulsar */
+  transform: translateY(0); /* Vuelve a posición original */
+}
+
+.btn--ghost { /* Variante botón estilo fantasma */
+  background: transparent; /* Fondo transparente para variant */
+  color: var(--brand); /* Texto con color corporativo */
+  border-color: var(--brand); /* Borde mantiene color marca */
+}
+
+.btn--ghost:hover { /* Hover botón fantasma */
+  background: var(--brand); /* Rellena fondo con marca */
+  color: #000; /* Cambia texto a negro */
+}
+
+/* =======================================================
+   BOTÓN "MOSTRAR CONTRASEÑA"
+======================================================= */ /* Encabezado botón mostrar contraseña */
+.password { /* Contenedor relativo campos contraseña */
+  position: relative; /* Permite posicionar botón interno */
+}
+
+.btn-eye { /* Botón mostrar/ocultar contraseña */
+  position: absolute; /* Posicionamiento absoluto en contenedor */
+  right: 10px; /* Separación derecha del borde */
+  top: 50%; /* Centrado vertical relativo campo */
+  transform: translateY(-50%); /* Ajusta centrado vertical exacto */
+  background: none; /* Sin fondo para botón ojo */
+  border: none; /* Elimina bordes por defecto */
+  color: var(--muted); /* Color discreto para icono */
+  cursor: pointer; /* Indica elemento interactivo clicable */
+  font-size: 0.9rem; /* Tamaño contenido botón moderado */
+  padding: 0; /* Sin relleno adicional interno */
+}
+
+.btn-eye:hover { /* Estado hover botón ojo */
+  color: var(--brand); /* Resalta icono con marca */
+}
+
+/* =======================================================
+   CHECKBOX (LOPD)
+======================================================= */ /* Encabezado sección checkbox legales */
+.chk { /* Contenedor texto y checkbox */
+  display: flex; /* Usa flexbox para alineación */
+  align-items: center; /* Centra verticalmente contenidos */
+  gap: 8px; /* Espacio entre checkbox y texto */
+  color: var(--muted); /* Texto legal en color suave */
+}
+
+input[type="checkbox"] { /* Estilo específico casilla verificación */
+  accent-color: var(--brand); /* Color marca en casilla */
+  transform: scale(1.2); /* Aumenta tamaño del checkbox */
+}
+
+/* =======================================================
+   REDES SOCIALES
+======================================================= */ /* Encabezado botones redes sociales */
+.social { /* Contenedor de redes sociales */
+  display: flex; /* Distribuye botones en fila */
+  gap: 12px; /* Espacio horizontal entre botones */
+  justify-content: center; /* Centra grupo en contenedor */
+}
+
+.social div { /* Botones individuales redes sociales */
+  border-radius: var(--radius); /* Bordes redondeados coherentes */
+  padding: 8px 14px; /* Relleno interno confortable */
+  color: #fff; /* Texto blanco sobre fondo color */
+  font-weight: 600; /* Texto redes más destacado */
+  cursor: pointer; /* Indica elemento clicable social */
+  transition: transform 0.2s; /* Suaviza animación al hover */
+}
+
+.social .go { /* Botón específico Google social */
+  background: #db4437; /* Color corporativo Google aproximado */
+}
+
+.social .fb { /* Botón específico Facebook social */
+  background: #1877f2; /* Color corporativo Facebook aproximado */
+}
+
+.social div:hover { /* Hover en cualquier botón social */
+  transform: translateY(-2px); /* Ligero levantamiento al pasar */
+}
+
+/* =======================================================
+   FOOTER
+======================================================= */ /* Encabezado footer página práctica */
+.site-footer { /* Pie de página general */
+  margin-top: auto; /* Empuja footer al final */
+  padding: 20px 0; /* Relleno vertical del footer */
+  color: var(--muted); /* Texto del footer suavizado */
+  text-align: center; /* Centra contenido del footer */
+  border-top: 1px solid var(--line); /* Línea superior separando contenido */
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */ /* Encabezado diseño responsive práctica */
+@media (max-width: 600px) { /* Media query para móviles */
+  .panel { /* Ajuste panel en pantallas pequeñas */
+    padding: 20px; /* Reduce padding para móviles */
+  }
+  .btn { /* Ajuste botones en móviles */
+    width: 100%; /* Botones ocupan ancho completo */
+  }
+} /* Cumple apartado responsive práctica */

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Ajusta vista en móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Color barra navegador móvil -->
+    <meta name="theme-color" content="#0f0f10" />
+    <!-- Título de la página -->
+    <title>Iniciar sesión — HardwareLab</title>
+    <!-- Hoja de estilos de login -->
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <!-- Barra superior con marca y registro -->
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="brand" href="index.html">Hardware<span>Lab</span></a>
+        <nav class="topbar__nav">
+          <a
+            class="topbar__link"
+            href="register.html"
+            aria-label="Crear cuenta"
+          >
+            <!-- Icono de usuario SVG -->
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 12a5 5 0 1 0-5-5a5 5 0 0 0 5 5Zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5Z"
+              />
+            </svg>
+            <span class="topbar__text">Registro</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Contenido principal: formulario de login -->
+    <main class="wrap auth">
+      <section class="panel">
+        <header class="panel__header">
+          <h1>Iniciar sesión</h1>
+          <p class="panel__sub">Accede con tu correo y contraseña.</p>
+        </header>
+
+        <!-- Formulario sin validación nativa -->
+        <form id="loginForm" class="form" novalidate>
+          <!-- Campo correo -->
+          <div class="form__row">
+            <label for="lemail">Correo (usuario)</label>
+            <input
+              id="lemail"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+            <p class="error" id="err-lemail" aria-live="polite"></p>
+          </div>
+
+          <!-- Campo contraseña con botón ojo -->
+          <div class="form__row form__row--password">
+            <label for="lpassword">Contraseña</label>
+            <div class="password">
+              <input
+                id="lpassword"
+                name="password"
+                type="password"
+                required
+                minlength="8"
+              />
+              <button
+                type="button"
+                class="btn-eye"
+                data-target="lpassword"
+                onclick="togglePassword(this)"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                Mostrar
+              </button>
+            </div>
+            <p class="error" id="err-lpassword" aria-live="polite"></p>
+          </div>
+
+          <!-- Recordar sesión en este equipo -->
+          <div class="form__row form__row--inline">
+            <label class="chk">
+              <input type="checkbox" id="remember" name="remember" />
+              <span>Mantener la sesión iniciada en este equipo</span>
+            </label>
+          </div>
+
+          <!-- Acciones del formulario -->
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit">Entrar</button>
+            <a class="btn btn--ghost" href="register.html">Crear cuenta</a>
+          </div>
+
+          <!-- Enlace de recuperación pendiente -->
+          <p class="form__foot">
+            <a href="#" class="link">He olvidado la contraseña</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <!-- Pie de página simple -->
+    <footer class="site-footer">
+      <div class="wrap">© 2025 HardwareLab</div>
+    </footer>
+
+    <!-- Script login Firebase + toggle -->
+    <script type="module">
+      // Importa módulos Firebase usados
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js";
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
+
+      // Configuración del proyecto Firebase
+      const firebaseConfig = {
+        apiKey: "AIzaSyAycKf7uyip9RAIGNpc63lBhRIAhWcMFmI",
+        authDomain: "formularios-9777a.firebaseapp.com",
+        databaseURL:
+          "https://formularios-9777a-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "formularios-9777a",
+        storageBucket: "formularios-9777a.firebasestorage.app",
+        messagingSenderId: "193049550763",
+        appId: "1:193049550763:web:a802e6fc9833d6d48bfcee",
+        measurementId: "G-ZNJBS1WW6Q",
+      };
+
+      // Arranca Firebase y servicio Auth
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth();
+
+      // === TOGGLE MOSTRAR/OCULTAR CONTRASEÑA ===
+      // Alterna tipo del input y texto
+      window.togglePassword = (btn) => {
+        if (!btn || !btn.dataset) return; // Comprueba botón válido
+        const targetId = btn.dataset.target; // Id del input objetivo
+        const input = document.getElementById(targetId); // Localiza input por id
+        if (!input) return; // Sale si no encuentra input
+        const isHidden = input.type === "password"; // Comprueba si está oculto
+        input.type = isHidden ? "text" : "password"; // Cambia tipo según estado
+        btn.textContent = isHidden ? "Ocultar" : "Mostrar"; // Actualiza etiqueta botón
+        btn.setAttribute("aria-pressed", String(isHidden)); // Marca estado accesible
+        input.focus(); // Devuelve foco al campo
+        const len = input.value.length; // Longitud del texto actual
+        try {
+          input.setSelectionRange(len, len); // Coloca cursor al final
+        } catch (_) {}
+      };
+
+      // Inicializa botón ojo al cargar
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".btn-eye[data-target]").forEach((btn) => {
+          const input = document.getElementById(btn.dataset.target); // Input vinculado
+          if (input) {
+            input.type = "password"; // Asegura modo oculto inicio
+            btn.textContent = "Mostrar"; // Texto inicial del botón
+            btn.setAttribute("aria-pressed", "false"); // Estado accesible por defecto
+          }
+        });
+      });
+
+      // === LOGIN ===
+      // Maneja envío y login Firebase
+      const form = document.getElementById("loginForm");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault(); // Evita recarga por defecto
+        const email = document.getElementById("lemail").value.trim(); // Correo introducido
+        const password = document.getElementById("lpassword").value; // Contraseña introducida
+
+        try {
+          // Intenta autenticar con Firebase
+          const userCredential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+          const user = userCredential.user; // Usuario autenticado
+          alert("Inicio de sesión correcto."); // Notifica login correcto
+          // Guarda datos mínimos para homepage
+          localStorage.setItem("loggedInUserId", user.uid); // Guarda UID usuario
+          localStorage.setItem("lastLoginAt", new Date().toISOString()); // Guarda hora entrada
+          // Redirige a la página principal
+          window.location.href = "homepage.html";
+        } catch (error) {
+          // Maneja errores típicos de login
+          console.error(error); // Muestra error en consola
+          if (
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password"
+          ) {
+            alert("Correo o contraseña incorrectos."); // Credenciales no válidas
+          } else if (error.code === "auth/user-not-found") {
+            alert("La cuenta no existe."); // Usuario inexistente
+          } else {
+            alert("No se pudo iniciar sesión."); // Error genérico de login
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+/* =======================
+   Reset y variables base
+   ======================= */ /* Encabezado reset y variables */
+* { box-sizing: border-box; } /* Define reset global de cajas */
+html, body { margin: 0; padding: 0; } /* Quita márgenes y rellenos iniciales */
+
+:root{ /* Declara variables de diseño base */
+  --bg:#0f0f10; /* Color fondo principal oscuro */
+  --panel:#151517; /* Fondo paneles y tarjetas */
+  --ink:#e8e8ea; /* Color principal del texto */
+  --muted:#9aa0a6; /* Color texto secundario apagado */
+  --line:#242426; /* Color líneas y bordes suaves */
+  --brand:#0099cc; /* Color azul marca principal */
+  --accent:#00d1b2; /* Color acento complementario verde */
+  --radius:16px; /* Radio esquinas componentes globales */
+  --shadow:0 10px 24px rgba(0,0,0,.3); /* Sombra global profunda suave */
+}
+
+/* =======================
+   Tipografía y base
+   ======================= */ /* Encabezado tipografía y estilos base */
+body{ /* Define layout general de página */
+  min-height:100vh; /* Asegura altura mínima pantalla */
+  background: var(--bg); /* Aplica color fondo principal */
+  color:var(--ink); /* Aplica color texto global */
+  font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial; /* Configura tipografía legible sistema */
+  display:flex; /* Activa flexbox en body */
+  flex-direction:column; /* Coloca contenido en columna */
+  align-items:center; /* Centra horizontalmente contenido principal */
+  justify-content:flex-start; /* Alinea contenido arriba pantalla */
+  padding:40px 16px; /* Añade respiración alrededor contenido */
+}
+
+a{ text-decoration:none; color:inherit; } /* Enlaces sin subrayado, heredan color */
+
+/* Enlace de salto accesible */ /* Comentario describe enlace accesible */
+.skip-link{ position:absolute; left:-999px; } /* Oculta enlace fuera de pantalla */
+.skip-link:focus{ position:static; padding:8px; background:#fff; color:#000; } /* Hace visible al recibir foco */
+
+/* =========================================
+   Contenedor central (mín 1000px, máx 2000px)
+   ========================================= */ /* Encabezado contenedor central práctica */
+.wrap{ width: clamp(1000px,92vw,2000px); margin:0 auto; } /* Cumple contenedor central práctica ancho */
+
+/* =======================
+   Cabecera (si la usas)
+   ======================= */ /* Encabezado posible cabecera superior */
+.topbar{ backdrop-filter: blur(8px); padding: 5px 0; } /* Cabecera con blur sutil */
+.topbar__inner{ display:flex; align-items:center; gap:20px; } /* Usa flexbox para cabecera */
+.brand{ font-weight:700; font-size:1.4rem; } /* Marca destacada tipográficamente */
+.brand span{ color:var(--brand); } /* Resalta parte marca con azul */
+
+/* =======================
+   Título principal
+   ======================= */ /* Encabezado estilos título principal */
+h1{
+  text-align:center; /* Centra título en la página */
+  font-size:2.2rem; /* Tamaño grande estilo hero */
+  font-weight:700; /* Título en negrita fuerte */
+  margin: 0 0 28px; /* Separa título del contenido */
+  text-shadow: 0 1px 3px rgba(0,0,0,.12); /* Añade sombra suave decorativa */
+}
+
+/* =======================================================
+   BLOQUE PRINCIPAL DE LA HOMEPAGE (panel)
+   ======================================================= */ /* Encabezado panel principal homepage */
+.home-panel{
+  width:100%; /* Ocupa ancho disponible contenedor */
+  max-width: 980px; /* Limita ancho máximo del panel */
+  background: var(--panel); /* Fondo oscuro específico panel */
+  border: 1px solid var(--line); /* Borde sutil delimitando panel */
+  border-radius: var(--radius); /* Esquinas redondeadas coherentes */
+  box-shadow: var(--shadow); /* Aplica sombra definida globalmente */
+  padding: 28px 32px; /* Relleno interno cómodo contenido */
+  transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease, transform .2s ease; /* Transiciones suaves al interactuar */
+}
+
+
+/* =======================================================
+HOVER AZUL EN PANEL (MISMO EFECTO DEL SITIO)
+======================================================= */ /* Encabezado efecto hover panel */
+.home-panel:hover{
+  background-color: rgba(0,153,204,.12); /* Fondea panel con azul suave */
+  border-color: var(--brand); /* Borde se vuelve azul marca */
+  box-shadow: var(--shadow), 0 0 0 2px rgba(0,153,204,.35) inset; /* Añade halo interior azulado */
+  transform: translateY(-2px); /* Eleva ligeramente panel al hover */
+}
+
+/* =======================================================
+   FILAS DE INFORMACIÓN
+   ======================================================= */ /* Encabezado filas informativas listado */
+.info-row{
+  display:flex; /* Usa flexbox en cada fila */
+  align-items:center; /* Centra verticalmente contenidos fila */
+  justify-content:space-between; /* Separa texto a extremos fila */
+  gap:16px; /* Espacio entre elementos internos */
+  padding: 12px 0; /* Relleno vertical dentro fila */
+  border-bottom:1px solid rgba(255,255,255,.08); /* Línea separadora entre filas */
+  transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease; /* Transiciones suaves al pasar ratón */
+}
+.info-row:last-child{ border-bottom:none; } /* Quita línea última fila */
+
+.info-row strong{
+  color: var(--muted); /* Etiqueta fila en color secundario */
+  font-weight:600; /* Destaca texto de etiqueta */
+}
+.info-row span{
+  font-weight:600; /* Destaca valor de la fila */
+  color: var(--ink); /* Usa color principal lectura */
+  font-size:1.05rem; /* Tamaño ligeramente más grande */
+}
+
+/* =======================================================
+   HOVER AZUL TAMBIÉN EN CADA FILA
+======================================================= */ /* Encabezado hover azul por fila */
+
+.info-row:hover{
+  background-color: rgba(0,153,204,.08); /* Fondo sutil azul en hover */
+  box-shadow: inset 0 0 0 1px rgba(0,153,204,.25); /* Delimita fila con halo azul */
+}
+
+/* =======================================================
+   BOTÓN PRINCIPAL (Ir a la página principal)
+   ======================================================= */ /* Encabezado botones principales navegación */
+button,
+.btn{
+  display:inline-flex; /* Usa flex inline para contenido */
+  align-items:center; /* Centra verticalmente texto e iconos */
+  justify-content:center; /* Centra horizontalmente contenido */
+  padding: 12px 20px; /* Relleno cómodo interactivo botón */
+  border-radius: 10px; /* Esquinas redondeadas moderadas */
+  border: 1px solid var(--line); /* Borde neutro por defecto */
+  background: var(--panel); /* Fondo coherente con paneles */
+  color: var(--ink); /* Color texto legible botones */
+  font-weight:700; /* Botón con texto marcado */
+  font-size:1rem; /* Tamaño estándar de lectura */
+  cursor:pointer; /* Muestra puntero de interacción */
+  box-shadow: var(--shadow); /* Aplica sombra para relieve */
+  transition: transform .08s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease; /* Transiciones suaves en estados */
+  margin-top: 24px; /* Separación superior respecto contenido */
+}
+
+button:hover,
+.btn:hover{
+  transform: translateY(-1px); /* Eleva ligeramente al pasar ratón */
+  background: rgba(0,153,204,.12); /* Añade fondo azul tenue hover */
+  border-color: var(--brand); /* Borde pasa a azul marca */
+  box-shadow: var(--shadow), 0 0 0 2px rgba(0,153,204,.28) inset; /* Halo interior azul interactivo */
+}
+
+button:active,
+.btn:active{
+  transform: translateY(0); /* Vuelve a posición original clic */
+}
+
+
+.btn--primary{
+  background: var(--brand); /* Botón primario azul sólido */
+  color:#0a0a0a; /* Texto oscuro sobre azul */
+  border-color: transparent; /* Elimina bordes diferenciados */
+}
+.btn--primary:hover{
+  background: #00b3e6; /* leve variación */ /* Aclara tono azul en hover */
+}
+
+/* =======================================================
+   TARJETAS / BLOQUES GENÉRICOS 
+   ======================================================= */ /* Encabezado estilos genéricos tarjetas */
+.card,
+.panel,
+.code,
+.table,
+.table-scroll{
+  transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease; /* Prepara efectos hover consistentes */
+}
+
+.card:hover,
+.panel:hover,
+.code:hover{
+  background-color: rgba(0,153,204,.12); /* Fondo resalta tarjetas al hover */
+  border-color: var(--brand); /* Borde azul coherente resto UI */
+  box-shadow: var(--shadow), 0 0 0 2px rgba(0,153,204,.35) inset; /* Halo interior comparte efecto global */
+}
+
+/* =======================================================
+   TABLAS (si las muestras en homepage)
+   ======================================================= */ /* Encabezado estilo tablas informativas */
+.table-scroll{ overflow:auto; border-radius: var(--radius); border:1px solid var(--line); } /* Contenedor tabla con scroll y borde */
+.table{
+  width:100%; /* Tabla ocupa ancho disponible */
+  border-collapse: collapse; /* Colapsa bordes para estilo limpio */
+  font-size:.95rem; /* Tamaño ligeramente reducido tabla */
+}
+.table th, .table td{
+  border-bottom:1px solid rgba(255,255,255,.08); /* Líneas divisorias entre filas */
+  padding: 12px 14px; /* Espacio interno celdas cómodo */
+  text-align:left; /* Alinea contenido a la izquierda */
+}
+.table thead th{ background:#1b1f33; } /* Fondo cabecera tabla diferenciado */
+
+/* =======================================================
+   ACCESIBILIDAD / MOVIMIENTO
+   ======================================================= */ /* Encabezado mejoras accesibilidad y movimiento */
+:focus-visible { outline:3px solid var(--brand); outline-offset:2px; } /* Mejora accesibilidad foco de teclado */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; } /* Respeta usuarios con movimiento reducido */
+}
+
+/* =======================================================
+   LAYOUT Y RESPONSIVE
+   ======================================================= */ /* Encabezado layout general responsive */
+.page{
+  width:100%; /* Página ocupa ancho completo */
+  max-width:1100px; /* Limita ancho máximo contenido */
+  margin: 0 auto; /* Centra página en la ventana */
+}
+
+@media (max-width: 700px){
+  .home-panel{ padding: 20px; } /* Ajusta panel en móviles pequeños */
+  h1{ font-size:1.8rem; } /* Reduce tamaño título responsive */
+  .info-row{ flex-direction: column; align-items:flex-start; } /* Apila filas para pantallas estrechas */
+  button{ width:100%; } /* Botones se hacen de ancho completo */
+} /* Cumple requisito responsive de práctica */
+
+/* =======================================================
+   DECORACIÓN SUAVE DEL TÍTULO (resaltado tipo hero)
+   ======================================================= */ /* Encabezado decoración hero título */
+.title-wrap{
+  width:100%; /* Wrapper ocupa ancho disponible */
+  max-width:980px; /* Limita ancho zona del título */
+  margin: 0 auto 18px; /* Centra y separa del panel */
+  border-radius: var(--radius); /* Esquinas redondeadas coherentes */
+  transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease; /* Transiciones suaves al pasar ratón */
+  padding: 8px 12px; /* Relleno interno moderado contenedor */
+}
+.title-wrap:hover{
+  background-color: rgba(0,153,204,.12); /* Fondo azul tenue al hover */
+  border:1px solid var(--brand); /* Borde azul resalta bloque título */
+  box-shadow: var(--shadow), 0 0 0 2px rgba(0,153,204,.35) inset; /* Halo interior hero decorativo */
+}
+
+/* =======================================================
+   SI USAS MENÚ/HEADER AQUÍ TAMBIÉN (z-index coherente)
+   ======================================================= */ /* Encabezado coherencia menú y z-index */
+.topbar{ position: relative; z-index: 5000; } /* Asegura cabecera por encima contenido */
+#menu{ position: relative; z-index: 5001; } /* Menú sobre cabecera para interacción */
+#menu ul.sub-menus{ position:absolute; z-index: 6000; top:100%; left:0; } /* Desplegables visibles sobre todo */

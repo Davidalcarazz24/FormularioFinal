@@ -1,0 +1,642 @@
+/* =======================
+   Reset y variables base
+   ======================= */
+* {
+  box-sizing: border-box; /* Usa box-sizing consistente global */
+}
+html,
+body {
+  margin: 0; /* Elimina márgenes por defecto */
+  padding: 0; /* Elimina relleno por defecto */
+}
+
+:root {
+  --bg: #0f0f10; /* Fondo oscuro principal sitio */
+  --panel: #151517; /* Color base paneles contenido */
+  --ink: #e8e8ea; /* Color principal del texto */
+  --muted: #9aa0a6; /* Texto secundario menos llamativo */
+  --line: #242426; /* Color de bordes sutiles */
+  --brand: #0099cc; /* Color principal de marca */
+  --accent: #00d1b2; /* Color acento complementario */
+  --radius: 16px; /* Radio esquinas redondeadas global */
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.3); /* Sombra profunda reutilizable */
+}
+
+body {
+  background: var(--bg); /* Define fondo general oscuro */
+  color: var(--ink); /* Define color de texto base */
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+    "Helvetica Neue", Arial; /* Paleta tipográfica punto 9 práctica */
+}
+
+a {
+  text-decoration: none; /* Quita subrayado de enlaces */
+  color: inherit; /* Hereda color del contenedor */
+}
+
+/* Enlace para saltar al contenido principal */
+.skip-link {
+  position: absolute; /* Oculta visualmente fuera pantalla */
+  left: -999px; /* Coloca enlace fuera del marco */
+}
+.skip-link:focus {
+  position: static; /* Recoloca cuando recibe foco */
+  padding: 8px; /* Aumenta área clicable accesible */
+  background: #fff; /* Fondo claro para contraste */
+  color: #000; /* Texto oscuro para legibilidad */
+}
+
+/* =========================================
+   Contenedor central (mín 1000px, máx 2000px)
+   ========================================= */
+.wrap {
+  width: clamp(1000px, 92vw, 2000px); /* Cumple punto 6 contenedor ancho */
+  margin: 0 auto; /* Centra contenido horizontalmente */
+}
+
+/* =======================
+   Cabecera superior
+   ======================= */
+.topbar {
+  backdrop-filter: blur(8px); /* Aplica blur translúcido moderno */
+  padding: 5px 0; /* Espaciado vertical cabecera */
+}
+.topbar__inner {
+  display: flex; /* Usa flexbox en cabecera */
+  align-items: center; /* Centra elementos verticalmente */
+  gap: 20px; /* Separa marca y menú */
+}
+.brand {
+  font-weight: 700; /* Marca en negrita destacada */
+  font-size: 1.4rem; /* Tamaño de texto significativo */
+}
+.brand span {
+  color: var(--brand); /* Aplica color de marca principal */
+}
+
+/* =======================
+   Menú interactivo
+   ======================= */
+#menu {
+  background: var(--brand); /* Fondo azul para navbar */
+  height: 45px; /* Altura fija del menú */
+  padding-left: 18px; /* Sangría izquierda enlaces */
+  border-radius: 10px; /* Bordes redondeados menú */
+}
+#menu .wrap {
+  display: block; /* Fuerza contenedor bloque completo */
+}
+
+#menu ul,
+#menu li {
+  margin: 0; /* Elimina márgenes lista menú */
+  padding: 0; /* Elimina relleno lista menú */
+  list-style: none; /* Quita viñetas de la lista */
+}
+#menu ul {
+  width: 100%; /* Menú ocupa todo ancho */
+}
+#menu li {
+  display: inline-block; /* Ítems en línea horizontal */
+  position: relative; /* Necesario para submenús absolutos */
+}
+#menu a {
+  display: block; /* Enlaces ocupan toda zona clicable */
+  line-height: 45px; /* Centra texto verticalmente */
+  padding: 0 14px; /* Espacio horizontal en enlaces */
+  font-size: 16px; /* Tamaño legible del menú */
+  color: #fff; /* Enlaces del menú en blanco */
+}
+#menu a.dropdown-arrow:after {
+  content: "\25BE"; /* Añade flecha submenú ▼ */
+  margin-left: 5px; /* Separación entre texto y flecha */
+}
+#menu li a:hover {
+  background: #f2f2f2; /* Fondo claro en hover menú */
+  color: var(--brand); /* Texto azul en hover */
+}
+
+/* Toggle para móviles (checkbox + label) */
+#menu input {
+  display: none; /* Oculta checkbox control responsive */
+}
+#menu label {
+  display: none; /* Oculta icono hamburguesa escritorio */
+}
+
+/* Submenús desplegables */
+#menu ul.sub-menus {
+  background: #222; /* Fondo oscuro submenús */
+  position: absolute; /* Superpone sobre contenido */
+  z-index: 99; /* Asegura submenú por encima hero */
+  display: none; /* Oculta submenú por defecto */
+  border-radius: 8px; /* Bordes suaves desplegable */
+  width: 220px; /* Ancho fijo submenú */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Borde muy sutil claro */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); /* Sombra para efecto flotante */
+}
+#menu ul.sub-menus li {
+  display: block; /* Ítems submenú en columna */
+}
+#menu ul.sub-menus a {
+  line-height: 40px; /* Altura cómoda elementos submenú */
+  padding-left: 14px; /* Sangrado texto submenú */
+}
+
+/* Mostrar submenú en hover (escritorio) */
+#menu li:hover ul.sub-menus {
+  display: block; /* Cumple punto 10 menú interactivo */
+}
+
+/* =======================
+   Menú en pantallas pequeñas
+   ======================= */
+@media screen and (max-width: 800px) {
+  #menu {
+    position: relative; /* Referencia para menú desplegable */
+  }
+  #menu ul {
+    background: #222; /* Fondo oscuro en móvil */
+    position: absolute; /* Se despliega bajo barra */
+    top: 100%; /* Coloca lista bajo contenedor */
+    right: 0; /* Alinea borde derecho */
+    left: 0; /* Ocupa todo el ancho */
+    display: none; /* Oculto hasta toggle activo */
+    border-radius: 0 0 10px 10px; /* Redondeo solo parte inferior */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Borde ligero lista móvil */
+    border-top: none; /* Quita borde superior */
+  }
+  #menu label {
+    display: block; /* Muestra icono hamburguesa móvil */
+    position: absolute; /* Lo posiciona sobre barra */
+    top: 0; /* Alineado en parte superior */
+    left: 0; /* Pegado al borde izquierdo */
+    width: 45px; /* Zona táctil suficiente */
+    height: 45px; /* Coincide con altura menú */
+    line-height: 45px; /* Centra icono verticalmente */
+    text-align: center; /* Centra icono horizontalmente */
+    color: #fff; /* Icono hamburguesa blanco */
+  }
+  #menu label:before {
+    content: "\2261"; /* icono hamburguesa */ /* Cumple menú tipo css3 práctica */
+    font-size: 1.6em; /* Icono suficientemente grande */
+  }
+  #menu input:checked + label:before {
+    content: "\00d7"; /* icono de cierre */
+  }
+  #menu input:checked ~ ul {
+    display: block; /* Muestra navegación al activar */
+  }
+  #menu li {
+    display: block; /* Ítems a columna en móvil */
+  }
+  #menu ul.sub-menus {
+    width: 100%; /* Submenú ocupa ancho completo */
+    position: static; /* Se integra dentro lista */
+    background: #1a1a1a; /* Fondo ligeramente más claro */
+    border: none; /* Sin borde extra en móvil */
+    box-shadow: none; /* Elimina sombras en móvil */
+  }
+} 
+
+/* =======================
+   HERO
+   ======================= */
+/* Imagen más contenida y con borde/sombra */
+.hero {
+  background: radial-gradient(1200px 600px at 70% -10%, #1b1c2f, transparent),
+    linear-gradient(180deg, #121216, #0f0f10 60%); /* Fondo hero con degradados */
+  padding: 60px 0; /* Espacio vertical bloque hero */
+}
+
+.hero__content {
+  display: flex; /* Usa Flexbox punto 5 práctica */
+  align-items: center; /* Centra verticalmente contenido hero */
+  justify-content: space-between; /* Separa texto e imagen */
+  gap: 40px; /* Espacio entre columnas hero */
+}
+
+/* Título y apoyo */
+.hero__text h2 {
+  font-size: 2.4rem; /* Título hero muy destacado */
+  margin: 0 0 12px; /* Separación bajo título */
+}
+
+.lead {
+  color: var(--muted); /* Texto secundario menos intenso */
+  margin: 0; /* Elimina margen por defecto */
+}
+
+/* Contenedor de la imagen del hero */
+.hero-media {
+  flex: 0 1 45%; /* ~la mitad del ancho disponible */ /* Ajusta ancho relativo imagen hero */
+  border-radius: var(--radius); /* Bordes redondeados imagen hero */
+  overflow: hidden; /* Recorta contenido sobrante imagen */
+  border: 1px solid var(--line); /* Borde sutil alrededor imagen */
+  box-shadow: var(--shadow); /* Aplica sombra global de profundidad */
+  aspect-ratio: 16 / 9; /* Mantiene proporción panorámica */
+}
+
+.hero-media img {
+  width: 100%; /* Imagen ocupa ancho contenedor */
+  height: 100%; /* Imagen adapta altura contenedor */
+  object-fit: cover; /* Recorta manteniendo proporciones */
+  display: block; /* Elimina espacio extra inline */
+}
+
+/* Ajustes responsive del hero */
+@media (max-width: 1000px) {
+  .hero__content {
+    flex-direction: column; /* Coloca texto e imagen en columna */
+    text-align: center; /* Centra texto en pantallas medianas */
+  }
+
+  .hero-media {
+    flex: none; /* Quita regla flex previa */
+    width: 80%; /* Reduce ancho imagen en mediano */
+    aspect-ratio: 16 / 9; /* Mantiene proporción estable */
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-media {
+    width: 100%; /* Imagen a ancho completo móvil */
+  }
+}
+
+/* =======================
+   Secciones y tarjetas
+   ======================= */
+.section {
+  padding: 50px 0; /* Espaciado vertical entre secciones */
+}
+.section--alt {
+  background: #111; /* Fondo alterno sección contraste */
+}
+
+.cards {
+  display: flex; /* Flexbox para tarjetas componentes */
+  flex-wrap: wrap; /* Permite salto a varias filas */
+  gap: 20px; /* Espacio entre tarjetas individuales */
+  justify-content: space-around; /* Distribuye tarjetas equilibradas */
+}
+.card {
+  background: var(--panel); /* Fondo panel tarjeta individual */
+  border: 1px solid var(--line); /* Borde discreto alrededor tarjeta */
+  width: clamp(260px, 30%, 420px); /* Tamaño flexible de cada tarjeta */
+  border-radius: var(--radius); /* Bordes redondeados coherentes */
+  box-shadow: var(--shadow); /* Sombra para destacar tarjeta */
+}
+.card img {
+  width: 100%; /* Imagen tarjeta ocupa ancho */
+  aspect-ratio: 16/9; /* Proporción fija de imagen */
+  object-fit: cover; /* Recorta manteniendo contenido centrado */
+}
+.card__body {
+  padding: 16px; /* Relleno interno contenido tarjeta */
+}
+
+/* =======================
+   NUEVO: Hardware en detalle (con barra lateral)
+   ======================= */
+.section--hardware {
+  background: #0f1115; /* Fondo específico sección hardware */
+}
+
+.hw-layout {
+  display: grid; /* Usa Grid para dos columnas */
+  grid-template-columns: 1.4fr 0.8fr; /* principal | lateral */
+  gap: 24px; /* Espacio entre columna principal y aside */
+  align-items: start; /* Alinea columnas al inicio */
+}
+
+.hw-main {
+  background: var(--panel); /* Panel principal hardware */
+  border: 1px solid var(--line); /* Borde coherente con resto */
+  border-radius: var(--radius); /* Bordes redondeados compartidos */
+  padding: 18px; /* Espaciado interno contenido principal */
+}
+
+.hw-aside {
+  background: #11152a; /* Fondo diferenciado barra lateral */
+  border: 1px solid var(--line); /* Borde igual que panel principal */
+  border-radius: var(--radius); /* Mantiene redondeo global */
+  padding: 18px; /* Relleno interior del aside */
+  position: sticky; /* Mantiene bloque fijo al hacer scroll */
+  top: 80px; /* Permanece visible al hacer scroll */
+}
+
+.glossary {
+  margin: 0; /* Quita márgenes lista definiciones */
+}
+.glossary dt {
+  font-weight: 600; /* Destaca término del glosario */
+}
+.glossary dd {
+  margin: 0 0 8px 0; /* Espacio entre definiciones */
+  color: var(--muted); /* Texto de explicación más suave */
+}
+.table-scroll {
+  overflow: auto; /* Permite scroll horizontal tabla */
+}
+.table {
+  width: 100%; /* Tabla ocupa ancho completo */
+  border-collapse: collapse; /* Colapsa bordes adyacentes */
+  font-size: 0.95rem; /* Texto algo más pequeño */
+}
+.table th,
+.table td {
+  border: 1px solid rgba(255, 255, 255, 0.12); /* Bordes suaves celdas */
+  padding: 10px 12px; /* Espacio interno celdas */
+  text-align: left; /* Alinea contenido a la izquierda */
+}
+.table thead th {
+  background: #1b1f33; /* Fondo más oscuro encabezado */
+}
+
+/* Responsive para la sección de hardware */
+@media (max-width: 1100px) {
+  .hw-layout {
+    grid-template-columns: 1fr; /* Pasa a una sola columna */
+  }
+  .hw-aside {
+    position: static; /* Quita sticky en pantallas estrechas */
+  }
+}
+
+/* =======================
+   Layout con aside
+   ======================= */
+.layout {
+  display: flex; /* Usa Flexbox para layout general */
+  flex-wrap: wrap; /* Permite que salte de línea */
+  gap: 20px; /* Separación entre main y aside */
+}
+.layout-main {
+  flex: 1 1 520px; /* Bloque principal adaptable flexible */
+  background: var(--panel); /* Fondo panel contenido principal */
+  border: 1px solid var(--line); /* Borde diferenciador bloque principal */
+  padding: 20px; /* Relleno interior sección main */
+  border-radius: var(--radius); /* Bordes redondeados suaves */
+}
+.layout-aside {
+  flex: 0 1 280px; /* Aside con ancho base definido */
+  background: #11152a; /* Fondo ligeramente diferente aside */
+  border: 1px solid var(--line); /* Borde coherente diseño global */
+  padding: 20px; /* Relleno interno del aside */
+  border-radius: var(--radius); /* Bordes redondeados compartidos */
+} 
+
+/* =======================
+   Demos de Flexbox
+   ======================= */
+.demo {
+  padding: 14px; /* Relleno interior caja demo */
+  border: 1px solid var(--line); /* Borde discreto demostración */
+  border-radius: var(--radius); /* Bordes redondeados demostración */
+  background: #0b0e1a; /* Fondo oscuro para ejemplo flex */
+}
+.demo-box {
+  background: var(--accent); /* Color acento en cajas demo */
+  padding: 12px 14px; /* Relleno interno de la caja */
+  color: #000; /* Texto oscuro sobre fondo claro */
+  border-radius: 10px; /* Bordes suavizados de la caja */
+}
+.pill {
+  padding: 10px 14px; /* Relleno interior pastilla */
+  background: var(--panel); /* Fondo oscuro pastilla */
+  border: 1px solid var(--line); /* Borde sutil alrededor pastilla */
+  border-radius: 999px; /* Forma completamente redondeada */
+  margin: 6px; /* Separación entre pastillas */
+}
+
+/* Contenedor flexible genérico */
+.flex-container {
+  display: flex; /* Aplica Flexbox genérico */
+  flex-flow: row wrap; /* Filas que pueden envolver */
+  justify-content: space-around; /* Distribuye elementos equitativamente */
+}
+
+/* Bloques de código formateados */
+.code {
+  background: #0b0e1a; /* Fondo oscuro para código ejemplo */
+  color: #d7e1ff; /* Texto claro sobre fondo oscuro */
+  padding: 18px; /* Relleno interno bloque código */
+  border-radius: 12px; /* Bordes ligeramente redondeados */
+  border: 1px solid var(--line); /* Borde distintivo bloque código */
+  overflow-x: auto; /* Scroll horizontal para líneas largas */
+}
+
+/* ======================================
+   HTML semántico: grid de comparación
+   ====================================== */
+.semantics-grid {
+  display: grid; /* Usa Grid para comparación */
+  grid-template-columns: 1fr; /* Una columna en móvil */
+  gap: 18px; /* Espacio entre tarjetas semánticas */
+}
+.sem-card {
+  background: var(--panel); /* Fondo tarjeta comparativa semántica */
+  border: 1px solid var(--line); /* Borde que delimita tarjeta */
+  border-radius: var(--radius); /* Bordes redondeados uniformes */
+  padding: 16px; /* Relleno interior contenido semántico */
+}
+.sem-card h3 {
+  margin: 0 0 10px; /* Espacio bajo título tarjeta */
+}
+
+@media (min-width: 900px) {
+  .semantics-grid {
+    grid-template-columns: 1fr 1fr; /* dos columnas en escritorio */ /* Mejora estructura semántica práctica */
+    align-items: start; /* Alinea tarjetas arriba */
+  }
+}
+
+/* =======================
+   Guía de diseño
+   ======================= */
+.flow > * + * {
+  margin-top: 1em; /* Aplica separación entre elementos */
+}
+
+/* =======================
+   Pie de página
+   ======================= */
+.site-footer {
+  padding: 20px 0; /* Espaciado vertical del footer */
+  border-top: 1px solid var(--line); /* Línea que separa footer */
+  color: var(--muted); /* Texto suavizado en pie */
+  text-align: center; /* Centra texto del pie */
+}
+
+/* =======================
+   Utilidades varias
+   ======================= */
+/* Flujo vertical entre elementos consecutivos */
+.flow > * + * {
+  margin-top: 0.65em; /* Ajusta separación más compacta */
+}
+
+/* Espaciados rápidos */
+.stack-sm > * + * {
+  margin-top: 8px; /* Margen pequeño entre elementos */
+}
+.stack-md > * + * {
+  margin-top: 14px; /* Margen medio entre elementos */
+}
+.stack-lg > * + * {
+  margin-top: 24px; /* Margen grande entre elementos */
+}
+
+/* Accesibilidad: foco visible y preferencias de movimiento */
+:focus-visible {
+  outline: 3px solid var(--brand); /* Resalta foco con color marca */
+  outline-offset: 2px; /* Separa contorno del elemento */
+}
+img[loading="lazy"] {
+  content-visibility: auto; /* Optimiza renderizado diferido */
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important; /* Respeta usuarios sin animaciones */
+    transition: none !important; /* Elimina transiciones innecesarias */
+  }
+}
+
+/* =======================================================
+   RESALTADO AZUL PARA EL TEXTO DEL HERO
+   ======================================================= */
+
+.hero__text {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease; /* Anima fondo, sombra y borde */
+  border-radius: var(--radius); /* Bordes redondeados alrededor texto */
+  padding: 10px 14px; /* crea un pequeño fondo para marcar el hover */ /* Crea área interactiva hero */
+}
+
+.hero__text:hover {
+  background-color: rgba(0, 153, 204, 0.12); /* Fondo azulado suave en hover */
+  border: 1px solid var(--brand); /* Borde azul al resaltar */
+  box-shadow: var(--shadow), 0 0 0 2px rgba(0, 153, 204, 0.35) inset; /* Halo interior azul hero */
+}
+
+/* =======================================================
+   RESALTADO AZUL PARA TODO EL HERO TRAS HOVER
+   ======================================================= */
+
+/* Preparamos el hero para poder iluminar su fondo */
+.hero {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease; /* Transición suave al resaltar hero */
+  border-radius: var(--radius); /* Redondea borde general hero */
+  position: relative; /* Posiciona hero para z-index */
+}
+
+/* Cuando el texto o la imagen reciben hover → iluminar hero completo */
+.hero__text:hover ~ .hero-media,
+.hero-media:hover,
+.hero__text:hover,
+.hero:hover {
+  background-color: rgba(0, 153, 204, 0.1); /* Fondo completo ligeramente azulado */
+  box-shadow: inset 0 0 0 3px rgba(0, 153, 204, 0.35), var(--shadow); /* Doble sombra interior hero */
+  border-color: var(--brand); /* Vincula borde al color de marca */
+}
+
+/* Para asegurar que el hero completo responde al hover del usuario */
+.hero:hover {
+  background-color: rgba(0, 153, 204, 0.08); /* Fondo hero iluminado en hover */
+}
+
+/* =======================================================
+   RESALTADO AZUL AL PASAR EL RATÓN SOBRE CUALQUIER RECUADRO
+   ======================================================= */
+
+/* Todos los contenedores relevantes del sitio */
+.card,
+.layout-main,
+.layout-aside,
+.hw-main,
+.hw-aside,
+.demo,
+.sem-card,
+.hero-media,
+.section,
+.table,
+.table-scroll,
+.pill,
+.code {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease; /* Anima cambio de estado visual */
+}
+
+/* Efecto al pasar el ratón */
+.card:hover,
+.layout-main:hover,
+.layout-aside:hover,
+.hw-main:hover,
+.hw-aside:hover,
+.demo:hover,
+.sem-card:hover,
+.hero-media:hover,
+.pill:hover,
+.code:hover {
+  background-color: rgba(0, 153, 204, 0.12); /* fondo azulado */
+  border-color: var(--brand); /* borde azul */
+  box-shadow: var(--shadow), 0 0 0 2px rgba(0, 153, 204, 0.35) inset; /* halo azul interior */
+}
+.section:hover {
+  box-shadow: inset 0 0 0 2px rgba(0, 153, 204, 0.28); /* Resalta bloque sección completo */
+}
+/* --- PRIORIDAD DE CAPAS: cabecera > hero --- */
+.topbar {
+  /* o tu <header> contenedor del menú */
+  position: relative; /* Permite controlar apilamiento cabecera */
+  z-index: 5000; /* cabecera por encima de todo */
+}
+
+#menu {
+  position: relative; /* Necesario para submenús absolutos */
+  z-index: 5001; /* menú aún por encima de la cabecera */
+}
+
+#menu ul.sub-menus {
+  position: absolute; /* Despliega submenú sobre contenido */
+  z-index: 6000; /* submenús por encima del propio menú */
+  top: 100%; /* Posiciona justo bajo barra */
+  left: 0; /* Alinea con borde izquierdo menú */
+}
+
+/* Asegura que el hero NO tape nada */
+.hero {
+  position: relative; /* Mantiene hero en capa base */
+  z-index: 0; /* si tenías un z-index alto, bórralo o pon 0 */
+}
+
+/* Botones genéricos */
+.btn {
+  display: inline-flex; /* Flex para centrar contenido interno */
+  align-items: center; /* Centra verticalmente contenido botón */
+  justify-content: center; /* Centra horizontalmente contenido botón */
+  padding: 10px 16px; /* Relleno interno cómodo botón */
+  border-radius: 10px; /* Bordes suaves para botones */
+  border: 1px solid var(--line); /* Borde discreto por defecto */
+  background: var(--panel); /* Fondo oscuro botón secundario */
+  color: var(--ink); /* Texto claro sobre fondo oscuro */
+  cursor: pointer; /* Marca botón como clickable */
+  transition: transform 0.08s ease, background 0.2s ease, border-color 0.2s ease; /* Transiciones suaves interacción */
+}
+.btn--primary {
+  background: var(--brand); /* Botón principal azul marca */
+  color: #0a0a0a; /* Texto oscuro sobre fondo claro */
+  border-color: transparent; /* Sin borde visible primario */
+}
+.btn:hover {
+  transform: translateY(-1px); /* Eleva ligeramente al pasar ratón */
+}
+.btn:active {
+  transform: translateY(0); /* Vuelve a posición original al pulsar */
+}
+
+/* Transición suave en enlaces de navegación heredados */
+.topnav a {
+  transition: background 0.2s ease, opacity 0.2s ease; /* Suaviza hover de navegación */
+}

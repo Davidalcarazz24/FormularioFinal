@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Vista responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Color de la barra en móviles -->
+    <meta name="theme-color" content="#0f0f10" />
+    <!-- Título de la página -->
+    <title>Registro — HardwareLab</title>
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <!-- Topbar con marca y enlace a login -->
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="brand" id="brand" href="index.html">Hardware<span>Lab</span></a> <!-- Marca y enlace a inicio -->
+        <nav class="topbar__nav">
+          <a class="topbar__link" id="toLogin" href="login.html">Iniciar sesión</a> <!-- Link cambio a login -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="wrap auth" id="main">
+      <section class="panel" id="panel">
+        <header class="panel__header">
+          <h1 id="title">Crear cuenta</h1> <!-- Título principal registro -->
+          <h3 id="create-title">Create Account</h3> <!-- Subtítulo en inglés -->
+        </header>
+
+        <!-- Formulario de registro (sin validación nativa) -->
+        <form id="registerForm" class="form" novalidate>
+          <!-- Bloque “Create Account” con tu formato -->
+          <label for="email" id="label-email">Username</label> <!-- Etiqueta campo usuario -->
+          <input
+            type="email"
+            placeholder="Email or Phone"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+          /> <!-- Input email/teléfono -->
+          <p class="error" id="err-email"></p> <!-- Mensaje error email -->
+
+          <!-- Contraseña + botón mostrar/ocultar -->
+          <label for="password" id="label-password">Password</label> <!-- Etiqueta contraseña -->
+          <div class="password" id="password-wrapper">
+            <input
+              type="password"
+              placeholder="Password"
+              id="password"
+              name="password"
+              minlength="8"
+              required
+            /> <!-- Input contraseña principal -->
+            <!-- Botón toggle -->
+            <button
+              type="button"
+              class="btn-eye"
+              id="toggle-password"
+              data-target="password"
+              onclick="togglePassword(this)"
+            >
+              Mostrar
+            </button> <!-- Botón mostrar/ocultar password -->
+          </div>
+          <p class="error" id="err-password"></p> <!-- Error de contraseña -->
+
+          <!-- Botones sociales (decorativos por ahora) -->
+          <div class="social" id="social">
+            <div class="go" id="google" role="button" tabindex="0" aria-pressed="false">
+              <i class="fab fa-google" aria-hidden="true"></i> Google
+            </div> <!-- Botón social Google decorativo -->
+            <div class="fb" id="facebook" role="button" tabindex="0" aria-pressed="false">
+              <i class="fab fa-facebook" aria-hidden="true"></i> Facebook
+            </div> <!-- Botón social Facebook decorativo -->
+          </div>
+
+          <hr id="hr-1" /> <!-- Separador visual -->
+
+          <!-- Datos personales -->
+          <div class="grid-2" id="grid-a">
+            <div class="form__row" id="row-fullname">
+              <label for="fullname" id="label-fullname">Nombre y apellidos</label> <!-- Etiqueta nombre completo -->
+              <input type="text" id="fullname" name="fullname" autocomplete="name" required /> <!-- Input fullname -->
+              <p class="error" id="err-fullname"></p> <!-- Error nombre completo -->
+            </div>
+
+            <div class="form__row" id="row-phone">
+              <label for="phone" id="label-phone">Teléfono</label> <!-- Etiqueta teléfono -->
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                inputmode="tel"
+                placeholder="+34 600 123 456"
+                required
+              /> <!-- Input teléfono -->
+              <p class="error" id="err-phone"></p> <!-- Error teléfono -->
+            </div>
+          </div>
+
+          <!-- Dirección -->
+          <div class="form__row" id="row-address">
+            <label for="address" id="label-address">Dirección</label> <!-- Etiqueta dirección -->
+            <input type="text" id="address" name="address" autocomplete="street-address" required /> <!-- Input dirección -->
+            <p class="error" id="err-address"></p> <!-- Error dirección -->
+          </div>
+
+          <!-- Ciudad / CP / Año -->
+          <div class="grid-3" id="grid-b">
+            <div class="form__row" id="row-city">
+              <label for="city" id="label-city">Ciudad</label> <!-- Etiqueta ciudad -->
+              <input type="text" id="city" name="city" required /> <!-- Input ciudad -->
+              <p class="error" id="err-city"></p> <!-- Error ciudad -->
+            </div>
+
+            <div class="form__row" id="row-zip">
+              <label for="zip" id="label-zip">Código postal</label> <!-- Etiqueta código postal -->
+              <input type="text" id="zip" name="zip" inputmode="numeric" required /> <!-- Input código postal -->
+              <p class="error" id="err-zip"></p> <!-- Error código postal -->
+            </div>
+
+            <div class="form__row" id="row-birthyear">
+              <label for="birthyear" id="label-birthyear">Año de nacimiento</label> <!-- Etiqueta año nacimiento -->
+              <input type="number" id="birthyear" name="birthyear" min="1900" max="2025" required /> <!-- Input año -->
+              <p class="error" id="err-birthyear"></p> <!-- Error año nacimiento -->
+            </div>
+          </div>
+
+          <!-- Confirmación de contraseña -->
+          <div class="form__row" id="row-password2">
+            <label for="password2" id="label-password2">Repite la contraseña</label> <!-- Etiqueta repetir pass -->
+            <div class="password" id="password2-wrapper">
+              <input
+                type="password"
+                id="password2"
+                name="password2"
+                placeholder="Repite la contraseña"
+                required
+              /> <!-- Input confirmación password -->
+              <button
+                type="button"
+                class="btn-eye"
+                id="toggle-password2"
+                data-target="password2"
+                onclick="togglePassword(this)"
+              >
+                Mostrar
+              </button> <!-- Botón mostrar segunda contraseña -->
+            </div>
+            <p class="error" id="err-password2"></p> <!-- Error confirmación contraseña -->
+          </div>
+
+          <!-- Aceptación LOPD -->
+          <div class="form__row form__row--inline" id="row-lopd">
+            <label class="chk" id="chk-lopd">
+              <input type="checkbox" id="lopd" name="lopd" required /> <!-- Check aceptación LOPD -->
+              <span id="lopd-text">He leído y acepto el aviso legal y la política de privacidad (LOPD).</span>
+            </label>
+            <p class="error" id="err-lopd"></p> <!-- Error checkbox LOPD -->
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="form__actions" id="actions">
+            <button class="btn btn--primary" id="submit" type="submit">Create Account</button> <!-- Botón enviar registro -->
+            <a class="btn btn--ghost" id="btn-login" href="login.html">Ya tengo cuenta</a> <!-- Enlace a login -->
+          </div>
+
+          <!-- Aviso legal al pie del formulario -->
+          <p class="form__foot" id="foot">
+            Tus datos se tratarán conforme al aviso legal. Podrás ejercer tus derechos en cualquier momento.
+          </p> <!-- Texto legal informativo -->
+        </form>
+      </section>
+    </main> 
+    <!-- Pie de página -->
+    <footer class="site-footer" id="footer">
+      <div class="wrap">© 2025 HardwareLab</div> <!-- Créditos y año -->
+    </footer>
+
+    <!-- Script de registro con Firebase + toggle de contraseña -->
+    <script type="module">
+      // Importa módulos de Firebase // Carga dependencias base
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-app.js"; // Inicializa app Firebase
+      import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js"; // Auth para alta usuarios
+      import { getFirestore, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js"; // Firestore para datos
+
+      // Configuración del proyecto // Parámetros de Firebase
+      const firebaseConfig = {
+        apiKey: "AIzaSyAycKf7uyip9RAIGNpc63lBhRIAhWcMFmI", // Clave API pública
+        authDomain: "formularios-9777a.firebaseapp.com", // Dominio autenticación
+        databaseURL: "https://formularios-9777a-default-rtdb.europe-west1.firebasedatabase.app", // URL base datos
+        projectId: "formularios-9777a", // ID del proyecto
+        storageBucket: "formularios-9777a.firebasestorage.app", // Bucket de archivos
+        messagingSenderId: "193049550763", // ID mensajería
+        appId: "1:193049550763:web:a802e6fc9833d6d48bfcee", // ID aplicación web
+        measurementId: "G-ZNJBS1WW6Q", // ID analíticas
+      };
+
+      // Inicializa Firebase y servicios // Crea instancias globales
+      const app = initializeApp(firebaseConfig); // Inicia app Firebase
+      const auth = getAuth(); // Servicio de autenticación
+      const db = getFirestore(); // Servicio de Firestore
+
+      // === TOGGLE MOSTRAR/OCULTAR CONTRASEÑA ===
+      // Alterna el tipo del input y el texto del botón
+      window.togglePassword = (btn) => { // Función global para ojos
+        if (!btn || !btn.dataset) return; // Valida botón recibido
+        const targetId = btn.dataset.target; // Id del input destino
+        const input = document.getElementById(targetId); // Busca input asociado
+        if (!input) return; // Sale si no existe
+        const isHidden = input.type === "password"; // Comprueba estado actual
+        input.type = isHidden ? "text" : "password"; // Cambia tipo del campo
+        btn.textContent = isHidden ? "Ocultar" : "Mostrar"; // Actualiza texto botón
+        btn.setAttribute("aria-pressed", String(isHidden)); // Marca estado accesible
+        input.focus(); // vuelve al input // Devuelve foco al campo
+        const len = input.value.length; // Longitud del valor actual
+        try { input.setSelectionRange(len, len); } catch (_) {} // cursor al final
+      };
+
+      // Estado inicial de botones “Mostrar”
+      document.addEventListener("DOMContentLoaded", () => { // Al cargar el DOM
+        document.querySelectorAll(".btn-eye[data-target]").forEach((btn) => { // Recorre todos los toggles
+          const input = document.getElementById(btn.dataset.target); // Input asociado
+          if (input) {
+            input.type = "password"; // Asegura modo oculto inicial
+            btn.textContent = "Mostrar"; // Texto por defecto
+            btn.setAttribute("aria-pressed", "false"); // Estado no presionado
+          }
+        });
+      });
+
+      // === REGISTRO ===
+      // Maneja el submit y crea usuario + guarda datos
+      const form = document.getElementById("registerForm"); // Referencia al formulario
+      form.addEventListener("submit", async (e) => { // Captura envío formulario
+        e.preventDefault(); // no recarga la página // Evita recarga por defecto
+
+        // Lee campos del formulario
+        const email = document.getElementById("email").value.trim(); // Email introducido
+        const password = document.getElementById("password").value; // Password principal
+        const password2 = document.getElementById("password2").value; // Password repetida
+        const fullname = document.getElementById("fullname").value.trim(); // Nombre completo
+        const phone = document.getElementById("phone").value.trim(); // Teléfono
+        const address = document.getElementById("address").value.trim(); // Dirección
+        const city = document.getElementById("city").value.trim(); // Ciudad
+        const zip = document.getElementById("zip").value.trim(); // Código postal
+        const birthyear = document.getElementById("birthyear").value.trim(); // Año nacimiento
+        const lopd = document.getElementById("lopd").checked; // Check LOPD
+
+        // Validaciones básicas
+        if (!lopd) { alert("Debes aceptar la política de privacidad."); return; } // Obliga aceptar LOPD
+        if (password !== password2) { alert("Las contraseñas no coinciden."); return; } // Comprueba coincidencia
+
+        try {
+          // Crea cuenta en Firebase Auth
+          const userCredential = await createUserWithEmailAndPassword(auth, email, password); // Alta en Auth
+          const user = userCredential.user; // Usuario creado
+
+          // Separa nombre y apellidos de "fullname"
+          const parts = fullname.trim().split(/\s+/); // Divide por espacios
+          const firstName = parts.shift() || ""; // Primer token como nombre
+          const lastName = parts.join(" "); // Resto como apellidos
+
+          // Datos a guardar en Firestore
+          const userData = {
+            email,
+            fullname,   // compatibilidad // Nombre completo original
+            firstName,  // nombre // Nombre separado
+            lastName,   // apellidos // Apellidos separados
+            phone,
+            address,
+            city,
+            zip,
+            birthyear,
+            createdAt: new Date().toISOString(), // hora de registro // Fecha registro ISO
+          };
+
+          // Guarda el documento del usuario
+          await setDoc(doc(db, "users", user.uid), userData); // Inserta documento en colección users
+
+          // Limpia el formulario
+          form.reset(); // Resetea todos los campos
+
+          // Restaura toggles de contraseña
+          document.querySelectorAll(".btn-eye[data-target]").forEach((btn) => {
+            const input = document.getElementById(btn.dataset.target); // Input vinculado
+            if (input) input.type = "password"; // Vuelve a ocultar texto
+            btn.textContent = "Mostrar"; // Restaura etiqueta botón
+            btn.setAttribute("aria-pressed", "false"); // Estado accesible inicial
+          });
+
+          // Limpia mensajes de error (si se usan)
+          document.querySelectorAll(".error").forEach((el) => (el.textContent = "")); // Borra textos error
+
+          alert("Cuenta creada correctamente. Inicia sesión."); // Mensaje éxito registro
+          // Redirige al login
+          window.location.href = "login.html"; // Navega a pantalla login
+        } catch (error) {
+          // Manejo de errores típicos
+          console.error(error); // Muestra error en consola
+          if (error.code === "auth/email-already-in-use") {
+            alert("El correo ya está registrado."); // Email duplicado
+          } else {
+            alert("No se pudo crear la cuenta."); // Error genérico alta
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

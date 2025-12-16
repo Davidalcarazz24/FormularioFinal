@@ -1,0 +1,36 @@
+<!DOCTYPE html> <!-- Declara tipo de documento HTML -->
+<html lang="es"> <!-- Define idioma principal del contenido -->
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Permite que la página se adapte a móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Configura vista en dispositivos móviles -->
+    
+    <!-- Título de la pestaña del navegador -->
+    <title>Homepage</title> <!-- Establece título mostrado en pestaña -->
+
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="homepage.css" /> <!-- Vincula estilos principales de homepage -->
+
+    <!-- Importa el archivo JavaScript como módulo -->
+    <script type="module" src="./homepage.js"></script> <!-- Carga lógica de la homepage -->
+  </head>
+
+  <body>
+    <!-- Encabezado principal -->
+    <div class="title-wrap"> <!-- Contenedor decorativo del título principal -->
+      <h1>Bienvenido a la página de login</h1> <!-- Muestra saludo principal de la página -->
+    </div>
+
+    <!-- Sección con la información del usuario -->
+    <section class="home-panel"> <!-- Panel principal con datos usuario -->
+      <div class="info-row"><strong>Nombre:</strong> <span id="loggedUserFirstName"></span></div>
+      <div class="info-row"><strong>Apellidos:</strong> <span id="loggedUserLastName"></span></div>
+      <div class="info-row"><strong>Email:</strong> <span id="loggedUserEmail"></span></div>
+      <div class="info-row"><strong>Hora de entrada:</strong> <span id="loggedLoginTime"></span></div>
+      <div class="info-row"><strong>Hora de registro:</strong> <span id="loggedRegisteredTime"></span></div>
+
+      <!-- Botón para volver a la página principal -->
+      <button id="logout">Ir a la página principal</button> <!-- Dispara cierre sesión y redirección -->
+    </section>
+  </body>
+</html>
